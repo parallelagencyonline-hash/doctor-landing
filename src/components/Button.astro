@@ -1,0 +1,45 @@
+---
+/**
+ * Mas Pacientes · Button
+ * Primary CTA uses the petrol-teal accent; secondary is an outlined navy;
+ * onDark is the translucent white on navy surfaces. Hover states live in
+ * global.css (.btn* classes). Renders as <a> when href is given.
+ */
+interface Props {
+  variant?: 'primary' | 'secondary' | 'solidNavy' | 'ghost' | 'whatsapp' | 'onDark';
+  size?: 'sm' | 'md' | 'lg';
+  full?: boolean;
+  href?: string;
+  target?: string;
+  rel?: string;
+  disabled?: boolean;
+  class?: string;
+  [key: string]: any;
+}
+const {
+  variant = 'primary',
+  size = 'md',
+  full = false,
+  href,
+  target,
+  rel,
+  disabled = false,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const cls = [
+  'btn',
+  `btn--${variant}`,
+  `btn--${size}`,
+  full ? 'btn--full' : '',
+  className,
+].filter(Boolean).join(' ');
+
+const relAttr = rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined);
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={cls} href={href} target={target} rel={relAttr} disabled={href ? undefined : disabled} {...rest}>
+  <slot name="icon" />
+  <slot />
+</Tag>

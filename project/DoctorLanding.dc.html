@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Doctor Landing Page" description="Full Mas Pacientes doctor marketing site — navy hero, services, about, approach, testimonials, locations, live booking, footer" -->
+<helmet>
+<script src="./ds-base.js"></script>
+<script src="https://unpkg.com/lucide@0.452.0/dist/umd/lucide.min.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #F7F8F7; }
+  @media (max-width: 980px) {
+    .hero-grid, .about-grid, .agenda-grid { grid-template-columns: 1fr !important; }
+    .svc-grid { grid-template-columns: 1fr 1fr !important; }
+    .proof-card { left: auto !important; right: 16px !important; }
+  }
+  @media (max-width: 860px) {
+    .kit-nav { display: none !important; }
+    .approach-grid, .test-grid, .loc-grid, .cred-grid, .footer-grid { grid-template-columns: 1fr !important; }
+    .footer-base { flex-direction: column; gap: 8px; }
+  }
+  @media (max-width: 560px) {
+    .svc-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+</helmet>
+<x-import component-from-global-scope="App" from="./App.jsx" hint-size="100%,4200px" style="border-radius: 2px"></x-import>
+</x-dc>
+</body>
+</html>

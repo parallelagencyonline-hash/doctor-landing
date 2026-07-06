@@ -1,0 +1,38 @@
+---
+/**
+ * Mas Pacientes · Stars
+ * Gold review-rating row used with Google / Doctoralia social proof.
+ */
+interface Props {
+  value?: number;
+  max?: number;
+  size?: number;
+  showValue?: boolean;
+  style?: string;
+}
+const { value = 5, max = 5, size = 18, showValue = false, style = '' } = Astro.props;
+const rounded = Math.round(value);
+const stars = Array.from({ length: max }, (_, i) => i < rounded);
+---
+<span style={`display:inline-flex;align-items:center;gap:8px;${style}`}>
+  <span style="display:inline-flex;gap:2px;">
+    {stars.map((filled) => (
+      <span>
+        <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.4l-5.8 3.05 1.1-6.47-4.7-4.58 6.5-.95L12 2.5z"
+            fill={filled ? 'var(--rating)' : 'none'}
+            stroke="var(--rating)"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+    ))}
+  </span>
+  {showValue && (
+    <span style="font-family:var(--font-sans);font-weight:var(--fw-semibold);color:var(--text-primary);">
+      {value.toFixed(1)}
+    </span>
+  )}
+</span>

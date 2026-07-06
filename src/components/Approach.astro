@@ -1,0 +1,31 @@
+---
+/* Approach — Cómo trabajo: three principles, navy band */
+import SectionLabel from './SectionLabel.astro';
+
+const steps: [string, string, string][] = [
+  ['01', 'Escucha activa', 'Entender tu historia y tus síntomas antes de cualquier diagnóstico.'],
+  ['02', 'Explicación clara', 'Te muestro con claridad qué sucede en tu cuerpo y tus opciones.'],
+  ['03', 'Mínima invasión', 'Cirugía endoscópica siempre que sea posible, sólo cuando es necesaria.'],
+];
+---
+<section id="enfoque" style="background:var(--navy-900);color:#fff;padding:var(--section-pad-y) var(--gutter);">
+  <div style="max-width:var(--container);margin:0 auto;">
+    <div style="max-width:640px;margin-bottom:var(--section-gap);">
+      <SectionLabel tone="onDark" style="margin-bottom:18px;">Cómo trabajo</SectionLabel>
+      <h2 style="color:#fff;font-size:var(--fs-h1);font-weight:600;letter-spacing:-.01em;margin:0 0 14px;">Tres principios. Una sola medicina.</h2>
+      <p style="font-size:var(--fs-lead);color:var(--text-on-dark);margin:0;">
+        Cada consulta y cada procedimiento está diseñado alrededor de lo mismo: que entiendas tu
+        cuerpo y tomes decisiones informadas.
+      </p>
+    </div>
+    <div class="approach-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      {steps.map(([n, title, desc]) => (
+        <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border-on-dark);border-radius:var(--radius-lg);padding:28px 26px;">
+          <div style="font-family:var(--font-display);font-size:44px;line-height:1;color:var(--cyan-400);margin-bottom:16px;">{n}</div>
+          <h3 style="color:#fff;font-size:var(--fs-h3);font-weight:600;margin:0 0 8px;">{title}</h3>
+          <p style="font-size:var(--fs-sm);line-height:1.6;color:var(--text-on-dark-dim);margin:0;">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

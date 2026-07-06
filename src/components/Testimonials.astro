@@ -1,0 +1,18 @@
+---
+/* Testimonials — verified patient review cards */
+import SectionLabel from './SectionLabel.astro';
+import ReviewCard from './ReviewCard.astro';
+---
+<section id="testimonios" style="background:var(--bg-page);padding:var(--section-pad-y) var(--gutter);">
+  <div style="max-width:var(--container);margin:0 auto;">
+    <div style="max-width:640px;margin-bottom:var(--section-gap);">
+      <SectionLabel style="margin-bottom:18px;">Voces reales</SectionLabel>
+      <h2 style="font-family:var(--font-display);font-weight:400;font-size:var(--fs-h1);letter-spacing:-.02em;margin:0 0 14px;">Historias de pacientes que confiaron.</h2>
+      <p style="font-size:var(--fs-lead);color:var(--text-secondary);margin:0;">Testimonios en primera persona de pacientes verificados en Google y Doctoralia.</p>
+    </div>
+    <div class="test-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <ReviewCard quote="Un médico con profesionalismo, atento y comprometido. Me explicó todo con detalle." author="Paciente verificado" meta="Ginecología" source="Doctoralia" />
+      <ReviewCard quote="Excelente atención y explicación detallada. Las instalaciones y el trato fueron muy buenos." author="Paciente verificado" meta="Cirugía" source="Doctoralia" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+/* Services — grid of procedure cards */
+import ServiceCard from './ServiceCard.astro';
+import SectionLabel from './SectionLabel.astro';
+
+const items: [string, string, string][] = [
+  ['Laparoscopia', 'Histerectomía Laparoscópica', 'Extirpación del útero por mínima invasión: menos dolor, cicatrices pequeñas y recuperación más rápida.'],
+  ['Mioma', 'Miomectomía', 'Extracción de miomas conservando el útero, por vía laparoscópica o abierta según cada caso.'],
+  ['Piso pélvico', 'Corrección del Piso Pélvico', 'Reparación de prolapso e incontinencia para devolver soporte y calidad de vida.'],
+  ['Vía vaginal', 'Histerectomía Vaginal', 'Técnica sin incisiones abdominales, con recuperación cómoda y discreta.'],
+  ['Obstetricia', 'Parto y Cesárea', 'Acompañamiento de tu embarazo y atención del nacimiento con seguridad para ti y tu bebé.'],
+  ['Reconstructiva', 'Colpoperineoplastia', 'Reconstrucción del periné y la pared vaginal tras el parto o por cambios funcionales.'],
+  ['Histeroscopia', 'Histeroscopia Diagnóstica', 'Revisión directa de la cavidad uterina para estudiar sangrados, pólipos y miomas.'],
+  ['Tumores', 'Cirugía de Tumoración Ovárica', 'Laparoscopia o laparotomía exploradora para diagnóstico y tratamiento de tumores de ovario.'],
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section id="servicios" style="background:var(--bg-page);padding:var(--section-pad-y) var(--gutter);">
+  <div style="max-width:var(--container);margin:0 auto;">
+    <div style="max-width:640px;margin-bottom:var(--section-gap);">
+      <SectionLabel style="margin-bottom:18px;">Servicios</SectionLabel>
+      <h2 style="font-size:var(--fs-h1);font-weight:600;letter-spacing:-.01em;margin:0 0 14px;">Procedimientos de alta especialidad.</h2>
+      <p style="font-size:var(--fs-lead);color:var(--text-secondary);margin:0;">Cirugía endoscópica y obstetricia realizadas en hospital de tercer nivel: Star Médica Tlalnepantla.</p>
+    </div>
+    <div class="svc-grid" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:16px;">
+      {items.map(([tag, title, desc], i) => (
+        <ServiceCard tag={tag} title={title} description={desc} index={`${pad(i + 1)} / ${pad(items.length)}`} />
+      ))}
+    </div>
+  </div>
+</section>

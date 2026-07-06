@@ -1,0 +1,19 @@
+---
+/* Header — sticky nav with logo, links, Agendar cita CTA */
+import Button from './Button.astro';
+import { BOOKING_URL, NAV_LINKS } from '../lib/site';
+---
+<header style="position:sticky;top:0;z-index:40;background:rgba(247,248,247,0.82);backdrop-filter:var(--blur-glass);-webkit-backdrop-filter:var(--blur-glass);border-bottom:1px solid var(--border);">
+  <div style="max-width:var(--container);margin:0 auto;padding:12px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:24px;">
+    <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+      <img src="/assets/img/logo-drcarlos.png" alt="Logo Dr. Lorenzana Rosete" style="height:40px;width:auto;" />
+      <span style="font-family:var(--font-display);font-size:18px;color:var(--navy-900);letter-spacing:-.01em;">Dr. Lorenzana Rosete</span>
+    </a>
+    <nav class="kit-nav" style="display:flex;align-items:center;gap:28px;">
+      {NAV_LINKS.map(([label, id]) => (
+        <a href={`#${id}`} class="nav-link" style="font-family:var(--font-sans);font-size:var(--fs-sm);font-weight:500;text-decoration:none;">{label}</a>
+      ))}
+    </nav>
+    <Button size="sm" href={BOOKING_URL} target="_blank">Agendar cita</Button>
+  </div>
+</header>

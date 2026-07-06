@@ -1,0 +1,11 @@
+/* ───────────────────────────────────────────────────────────
+   Mas Pacientes · Webfonts
+   SUBSTITUTION FLAG: the original site's exact webfonts were not
+   provided. These Google Fonts are close matches for the brand's
+   editorial-medical voice and are loaded from the Google CDN.
+   Swap @font-face / the import below if the real fonts are shared.
+     • Newsreader      → editorial serif (display, pull-quotes)
+     • Hanken Grotesk  → humanist sans  (UI, body)
+     • IBM Plex Mono   → mono (credentials, data labels)
+   ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');

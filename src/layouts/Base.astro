@@ -1,0 +1,46 @@
+---
+// Self-hosted webfonts (bundled by Astro, served from our own origin).
+// Newsreader — editorial serif (display, italic accent, pull-quotes)
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/newsreader/600.css';
+// Hanken Grotesk — humanist sans (UI, headings, body)
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/hanken-grotesk/700.css';
+// IBM Plex Mono — data / credentials
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+
+import '../styles/global.css';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Dr. Juan Luis Lorenzana Rosete · Ginecólogo y Obstetra en Edo. de México',
+  description = 'Ginecólogo y obstetra especialista en cirugía endoscópica (laparoscopia e histeroscopia) en Star Médica Tlalnepantla, Estado de México. Atención cercana y explicación detallada. Agenda tu consulta.',
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1B263B" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/assets/img/logo-drcarlos.png" />
+    <title>{title}</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/assets/img/dr-lorenzana-vertical.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

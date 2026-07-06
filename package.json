@@ -1,0 +1,21 @@
+{
+  "name": "dr-lorenzana-landing",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Landing page for Dr. Juan Luis Lorenzana Rosete — Mas Pacientes design system",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "devDependencies": {
+    "astro": "^4.16.18"
+  },
+  "dependencies": {
+    "@fontsource/hanken-grotesk": "^5.2.8",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/newsreader": "^5.2.10"
+  }
+}

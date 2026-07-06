@@ -1,0 +1,20 @@
+---
+/**
+ * Mas Pacientes · Tag
+ * Small uppercase category label used on service cards and media.
+ */
+interface Props {
+  tone?: 'default' | 'muted' | 'onDark' | 'solid';
+  style?: string;
+}
+const { tone = 'default', style = '' } = Astro.props;
+const tones: Record<string, string> = {
+  default: 'color:var(--text-accent);border-color:rgba(21,96,110,0.28);',
+  muted: 'color:var(--text-muted);border-color:var(--border-strong);',
+  onDark: 'color:var(--cyan-300);border-color:var(--border-on-dark);',
+  solid: 'color:#fff;background:var(--accent);border-color:transparent;',
+};
+---
+<span style={`display:inline-flex;align-items:center;gap:6px;font-family:var(--font-label);font-size:var(--fs-label);font-weight:var(--fw-semibold);letter-spacing:var(--ls-label);text-transform:uppercase;padding:5px 11px;border-radius:var(--radius-pill);border:1px solid;line-height:1;${tones[tone]}${style}`}>
+  <slot />
+</span>

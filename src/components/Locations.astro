@@ -1,0 +1,40 @@
+---
+/* Locations — single consultorio card */
+import SectionLabel from './SectionLabel.astro';
+import Tag from './Tag.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { BOOKING_URL, MAPS_URL } from '../lib/site';
+---
+<section id="consultorios" style="background:var(--bg-section);padding:var(--section-pad-y) var(--gutter);">
+  <div style="max-width:var(--container);margin:0 auto;">
+    <div style="max-width:640px;margin-bottom:var(--section-gap);">
+      <SectionLabel style="margin-bottom:18px;">Consultorio</SectionLabel>
+      <h2 style="font-size:var(--fs-h1);font-weight:600;letter-spacing:-.01em;margin:0 0 14px;">Una dirección. Estado de México.</h2>
+      <p style="font-size:var(--fs-lead);color:var(--text-secondary);margin:0;">Consulta y cirugía en Hospital Star Médica Tlalnepantla.</p>
+    </div>
+    <div class="loc-grid" style="display:grid;grid-template-columns:1.05fr 0.95fr;background:#fff;border:var(--border-card);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);">
+      <div style="position:relative;min-height:320px;">
+        <img src="/assets/img/consultorio-horizontal.jpg" alt="Consultorio Star Médica Tlalnepantla" style="width:100%;height:100%;object-fit:cover;" />
+        <span style="position:absolute;left:16px;top:16px;"><Tag tone="solid">Star Médica Tlalnepantla</Tag></span>
+      </div>
+      <div style="padding:clamp(24px,1.5rem+2vw,44px);padding-left:4vh;display:flex;flex-direction:column;justify-content:center;">
+        <span style="font-family:var(--font-label);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-accent);">Consultorio principal</span>
+        <h3 style="font-size:var(--fs-h2);font-weight:600;margin:8px 0 18px;">Star Médica Tlalnepantla</h3>
+        <p style="display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-body);color:var(--text-secondary);margin:0 0 12px;">
+          <Icon name="map-pin" size={18} color="var(--text-accent)" /> Av. Sor Juana Inés de la Cruz 280, Piso 10, Cons. 1010, Fracc. Industrial San Lorenzo, 54033 Tlalnepantla, Edo. Méx.
+        </p>
+        <p style="display:flex;gap:10px;align-items:center;font-family:var(--font-mono);font-size:var(--fs-body);color:var(--text-secondary);margin:0 0 8px;">
+          <Icon name="phone" size={16} color="var(--text-accent)" /> +52 55 2839 4494
+        </p>
+        <p style="display:flex;gap:10px;align-items:center;font-size:var(--fs-body);color:var(--text-secondary);margin:0 0 24px;">
+          <Icon name="clock" size={16} color="var(--text-accent)" /> Lun–Vie 16:00–20:00 · Sáb 10:00–14:00
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <Button size="sm" variant="secondary" href={MAPS_URL} target="_blank"><Icon slot="icon" name="map" size={15} />Ver en Maps</Button>
+          <Button size="sm" href={BOOKING_URL} target="_blank">Agendar aquí</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

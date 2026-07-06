@@ -1,0 +1,59 @@
+/* ───────────────────────────────────────────────────────────
+   Mas Pacientes · Base element defaults
+   Light-touch resets + brand typographic defaults so any page
+   linking styles.css inherits the voice for free.
+   ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-primary);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-snug);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+a { color: var(--text-accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+img, svg, video { display: block; max-width: 100%; }
+
+/* Editorial display helper — use on hero h1 / pull quotes */
+.mp-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+}
+
+/* Uppercase eyebrow / category label */
+.mp-eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+::selection { background: var(--cyan-300); color: var(--navy-900); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

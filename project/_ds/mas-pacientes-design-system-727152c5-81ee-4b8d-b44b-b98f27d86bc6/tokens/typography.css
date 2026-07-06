@@ -1,0 +1,53 @@
+/* ───────────────────────────────────────────────────────────
+   Mas Pacientes · Typography tokens
+   Editorial-medical pairing: a refined serif for big human
+   statements, a humanist grotesque for UI + body, mono for
+   credentials / data (cédula numbers, "01 / 02", "30 min").
+   NOTE: webfonts are loaded from Google Fonts in fonts.css —
+   flagged substitutions, see readme.md.
+   ─────────────────────────────────────────────────────────── */
+:root {
+  /* ── Families ── */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans:  "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:  "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Role aliases */
+  --font-display: var(--font-serif); /* hero h1, pull-quotes, section statements */
+  --font-heading: var(--font-sans);  /* eyebrows, card titles, UI headings        */
+  --font-body:    var(--font-sans);
+  --font-label:   var(--font-sans);  /* uppercase tracked labels                  */
+
+  /* ── Weights ── */
+  --fw-light: 300;    /* @kind other */
+  --fw-regular: 400;  /* @kind other */
+  --fw-medium: 500;   /* @kind other */
+  --fw-semibold: 600; /* @kind other */
+  --fw-bold: 700;     /* @kind other */
+
+  /* ── Fluid type scale (clamp: min · vw · max) ── */
+  --fs-display: clamp(2.75rem, 1.6rem + 5vw, 5rem);      /* @kind other */
+  --fs-h1:      clamp(2.1rem, 1.4rem + 3vw, 3.25rem);    /* @kind other */
+  --fs-h2:      clamp(1.6rem, 1.2rem + 1.8vw, 2.25rem);  /* @kind other */
+  --fs-h3:      clamp(1.25rem, 1.05rem + 0.9vw, 1.5rem); /* @kind other */
+  --fs-h4:      1.125rem;  /* @kind other */
+  --fs-lead:    clamp(1.05rem, 0.98rem + 0.4vw, 1.25rem);/* @kind other */
+  --fs-body:    1rem;       /* @kind other */
+  --fs-sm:      0.9375rem;  /* @kind other */
+  --fs-xs:      0.8125rem;  /* @kind other */
+  --fs-label:   0.75rem;    /* @kind other */
+
+  /* ── Line heights ── */
+  --lh-tight: 1.05;    /* @kind other */
+  --lh-snug: 1.18;     /* @kind other */
+  --lh-heading: 1.25;  /* @kind other */
+  --lh-body: 1.6;      /* @kind other */
+  --lh-relaxed: 1.75;  /* @kind other */
+
+  /* ── Letter spacing ── */
+  --ls-tight: -0.02em; /* @kind other */
+  --ls-snug: -0.01em;  /* @kind other */
+  --ls-normal: 0;      /* @kind other */
+  --ls-label: 0.14em;  /* @kind other */
+  --ls-wide:  0.22em;  /* @kind other */
+}

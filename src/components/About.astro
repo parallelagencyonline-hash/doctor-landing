@@ -1,0 +1,33 @@
+---
+/* About — Sobre mí: portrait + narrative + credentials */
+import SectionLabel from './SectionLabel.astro';
+import CredentialItem from './CredentialItem.astro';
+import Button from './Button.astro';
+import { BOOKING_URL } from '../lib/site';
+---
+<section id="sobre-mi" style="background:var(--bg-section);padding:var(--section-pad-y) var(--gutter);">
+  <div class="about-grid" style="max-width:var(--container);margin:0 auto;display:grid;grid-template-columns:0.85fr 1.15fr;gap:clamp(2rem,1rem+4vw,4.5rem);align-items:center;">
+    <div style="border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md);aspect-ratio:4/5;margin-right:clamp(32px,2rem+3vw,72px);">
+      <img src="/assets/img/dr-lorenzana-about.jpg" alt="Dr. Juan Luis Lorenzana Rosete" style="width:100%;height:100%;object-fit:cover;object-position:60% center;" />
+    </div>
+    <div style="padding-left:4vh;">
+      <SectionLabel style="margin-bottom:18px;">Sobre mí</SectionLabel>
+      <h2 style="font-family:var(--font-display);font-weight:400;font-size:var(--fs-h1);letter-spacing:-.02em;margin:0 0 18px;max-width:20ch;">Un ginecólogo que explica antes de operar.</h2>
+      <p style="font-size:var(--fs-body);line-height:1.65;color:var(--text-secondary);margin:0 0 14px;max-width:56ch;">
+        Soy el <strong style="color:var(--text-primary);">Dr. Juan Luis Lorenzana Rosete</strong>, ginecólogo
+        y obstetra especialista en cirugía endoscópica: laparoscopia e histeroscopia. Mi compromiso es simple:
+        operar sólo cuando es estrictamente necesario.
+      </p>
+      <p style="font-size:var(--fs-body);line-height:1.65;color:var(--text-secondary);margin:0 0 28px;max-width:56ch;">
+        Durante la consulta te explico con claridad lo que está sucediendo en tu cuerpo, y el acompañamiento
+        no termina al salir del consultorio: mantengo contacto directo por WhatsApp.
+      </p>
+      <div class="cred-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:28px;">
+        <CredentialItem label="Especialidad" title="Ginecología y Obstetricia" subtitle="Cirugía endoscópica" />
+        <CredentialItem label="Sede" title="Star Médica Tlalnepantla" subtitle="Consultorio 1010" />
+        <CredentialItem label="Enfoque" title="Mínima invasión" subtitle="Laparoscopia e histeroscopia" />
+      </div>
+      <Button variant="secondary" href={BOOKING_URL} target="_blank">Reservar una consulta</Button>
+    </div>
+  </div>
+</section>

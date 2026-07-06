@@ -1,0 +1,27 @@
+---
+/**
+ * Mas Pacientes · ServiceCard
+ * Procedure card: specialty tag, mono index, title, plain-language copy.
+ * Hover lift is handled by the .svc-card rule in global.css.
+ */
+import Tag from './Tag.astro';
+interface Props {
+  tag?: string;
+  title?: string;
+  description?: string;
+  index?: string;
+}
+const { tag, title, description, index } = Astro.props;
+---
+<article class="svc-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    {tag && <Tag>{tag}</Tag>}
+    {index && (
+      <span style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-muted);">{index}</span>
+    )}
+  </div>
+  <h3 style="font-family:var(--font-heading);font-size:var(--fs-h3);font-weight:var(--fw-semibold);color:var(--text-primary);margin:0;">{title}</h3>
+  {description && (
+    <p style="font-family:var(--font-body);font-size:var(--fs-sm);line-height:var(--lh-body);color:var(--text-secondary);margin:0;">{description}</p>
+  )}
+</article>

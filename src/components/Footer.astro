@@ -1,0 +1,47 @@
+---
+/* Footer */
+import { PHONE, EMAIL, INSTAGRAM } from '../lib/site';
+
+const nav: [string, string][] = [
+  ['Sobre mí', 'sobre-mi'],
+  ['Enfoque', 'enfoque'],
+  ['Testimonios', 'testimonios'],
+  ['Servicios', 'servicios'],
+  ['Consultorios', 'consultorios'],
+  ['Agenda cita', 'agenda'],
+];
+---
+<footer style="background:var(--navy-900);color:var(--text-on-dark-dim);padding:56px var(--gutter) 30px;">
+  <div class="footer-grid" style="max-width:var(--container);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;">
+    <div>
+      <img src="/assets/img/logo-drcarlos.png" alt="Logo Dr. Lorenzana Rosete" style="height:48px;margin-bottom:16px;" />
+      <p style="font-size:var(--fs-sm);line-height:1.6;max-width:34ch;margin:0 0 12px;">
+        Ginecólogo y obstetra especialista en cirugía endoscópica — laparoscopia e histeroscopia — en Tlalnepantla, Estado de México.
+      </p>
+      <p style="font-family:var(--font-mono);font-size:var(--fs-xs);margin:0;">Ginecología y Obstetricia · Cirugía endoscópica</p>
+    </div>
+    <div>
+      <div style="color:#fff;font-weight:600;font-size:var(--fs-sm);margin-bottom:14px;">Navegación</div>
+      {nav.map(([l, id]) => (
+        <a href={`#${id}`} class="footer-link" style="display:block;font-size:var(--fs-sm);text-decoration:none;padding:4px 0;">{l}</a>
+      ))}
+    </div>
+    <div>
+      <div style="color:#fff;font-weight:600;font-size:var(--fs-sm);margin-bottom:14px;">Contacto</div>
+      <p style="font-size:var(--fs-sm);margin:0 0 8px;">{PHONE}</p>
+      <p style="font-size:var(--fs-sm);margin:0 0 8px;">{EMAIL}</p>
+      <p style="font-size:var(--fs-sm);margin:0;">{INSTAGRAM}</p>
+    </div>
+    <div>
+      <div style="color:#fff;font-weight:600;font-size:var(--fs-sm);margin-bottom:14px;">Ubicación</div>
+      <p style="font-size:var(--fs-sm);margin:0 0 10px;"><strong style="color:#fff;">Star Médica Tlalnepantla</strong><br />Av. Sor Juana Inés de la Cruz 280, Cons. 1010</p>
+      <p style="font-size:var(--fs-sm);margin:0;">Lun–Vie 16:00–20:00 · Sáb 10:00–14:00</p>
+    </div>
+  </div>
+  <div class="footer-base" style="max-width:var(--container);margin:32px auto 0;padding-top:20px;border-top:1px solid var(--border-on-dark);display:flex;justify-content:space-between;font-size:var(--fs-xs);">
+    <span>© 2026 Dr. Juan Luis Lorenzana Rosete · Consulta segura</span>
+    <span style="display:flex;align-items:center;gap:7px;">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--green-600);"></span> Sistema operativo · Agenda disponible
+    </span>
+  </div>
+</footer>

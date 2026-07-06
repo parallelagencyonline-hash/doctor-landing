@@ -1,0 +1,22 @@
+---
+/**
+ * Mas Pacientes · SectionLabel
+ * The eyebrow that opens every section, with an optional leading rule.
+ */
+interface Props {
+  count?: string | number;
+  rule?: boolean;
+  tone?: 'default' | 'onDark';
+  style?: string;
+}
+const { count = null, rule = true, tone = 'default', style = '' } = Astro.props;
+const color = tone === 'onDark' ? 'var(--cyan-300)' : 'var(--text-accent)';
+const ruleColor = tone === 'onDark' ? 'var(--border-on-dark)' : 'rgba(21,96,110,0.35)';
+---
+<span style={`display:inline-flex;align-items:center;gap:12px;font-family:var(--font-label);font-size:var(--fs-label);font-weight:var(--fw-semibold);letter-spacing:var(--ls-label);text-transform:uppercase;color:${color};${style}`}>
+  {rule && <span style={`width:28px;height:1px;background:${ruleColor};display:inline-block;`}></span>}
+  <slot />
+  {count != null && (
+    <span style={`color:${tone === 'onDark' ? 'var(--text-on-dark-dim)' : 'var(--text-muted)'};font-weight:var(--fw-regular);`}>/ {count}</span>
+  )}
+</span>

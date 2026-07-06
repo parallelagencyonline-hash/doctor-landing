@@ -1,0 +1,68 @@
+/* ───────────────────────────────────────────────────────────
+   Mas Pacientes · Color tokens
+   Brand DNA: deep navy ground, petrol-teal + cyan accents
+   (sampled from the urology mark), cool grey neutrals.
+   ─────────────────────────────────────────────────────────── */
+:root {
+  /* ── Navy / ink (deep ground, headings, dark surfaces) ── */
+  --navy-900: #0D1B2A;   /* richest ink — footers, overlays */
+  --navy-800: #1B263B;   /* brand base — site theme-color    */
+  --navy-700: #243349;
+  --navy-600: #324158;
+
+  /* ── Petrol teal (primary accent — from the logo C) ── */
+  --teal-800: #0F4A55;
+  --teal-700: #15606E;   /* primary interactive / CTA        */
+  --teal-600: #1B7A8C;
+  --teal-500: #2C95A8;
+
+  /* ── Cyan (bright accent — kidney highlight, glows) ── */
+  --cyan-500: #3EA7C4;
+  --cyan-400: #5FB7CE;
+  --cyan-300: #93D0E0;
+  --cyan-100: #DCEEF4;
+
+  /* ── Cool greys / neutrals ── */
+  --slate-600: #4A5663;
+  --slate-500: #5F6B78;  /* secondary text                   */
+  --slate-400: #8A949E;  /* muted text, logo grey            */
+  --slate-300: #B7BEC6;
+  --platinum:  #E0E1DD;  /* muted surface, hairlines on dark */
+  --mist:      #EDF1F3;  /* tinted section background        */
+  --paper:     #F7F8F7;  /* warm-cool off-white page bg      */
+  --white:     #FFFFFF;
+
+  /* ── Semantic / status ── */
+  --green-600: #2E7D5B;  /* availability, success            */
+  --green-100: #E2F1EA;
+  --whatsapp:  #25D366;  /* WhatsApp brand green             */
+  --rating:    #E8B04B;  /* review stars                     */
+  --danger:    #C0492F;
+
+  /* ─────────── Semantic aliases (use these in product) ─────────── */
+  --brand:            var(--navy-800);
+  --brand-ink:        var(--navy-900);
+  --accent:           var(--teal-700);
+  --accent-hover:     var(--teal-800);
+  --accent-bright:    var(--cyan-400);
+
+  --bg-page:          var(--paper);
+  --bg-section:       var(--mist);
+  --surface-card:     var(--white);
+  --surface-muted:    var(--platinum);
+  --surface-inverse:  var(--navy-800);
+  --surface-ink:      var(--navy-900);
+
+  --text-primary:     var(--navy-900);
+  --text-secondary:   var(--slate-500);
+  --text-muted:       var(--slate-400);
+  --text-accent:      var(--teal-700);
+  --text-on-dark:     rgba(255, 255, 255, 0.92);
+  --text-on-dark-dim: rgba(255, 255, 255, 0.62);
+
+  --border:           rgba(13, 27, 42, 0.10);
+  --border-strong:    rgba(13, 27, 42, 0.16);
+  --border-on-dark:   rgba(255, 255, 255, 0.14);
+
+  --focus-ring:       rgba(43, 149, 168, 0.45);
+}
